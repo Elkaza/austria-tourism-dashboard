@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 430" role="img" aria-label="Regional season profile">
+  <rect width="760" height="430" rx="18" fill="#ffffff"/>
+  <text x="28" y="42" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="800" fill="#172033">Regional season profile</text>
+  <text x="28" y="70" font-family="Inter, Arial, sans-serif" font-size="13" fill="#637083">Overnight stays by Austrian federal state, latest complete seasons; right labels show summer vs winter</text>
+  <text x="190" y="84" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="800" fill="#315f8f">Winter 2023/24</text>
+  <text x="380" y="84" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="800" fill="#2e7d57">Summer 2024</text>
+  <text x="28" y="119" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#172033">Tyrol</text>
+  <rect x="190" y="99" width="500.0" height="12" rx="6" fill="#315f8f"/>
+  <rect x="190" y="115" width="436.8" height="12" rx="6" fill="#2e7d57"/>
+  <text x="702" y="118" font-family="Inter, Arial, sans-serif" font-size="12" fill="#455064">-12.6%</text>
+  <text x="28" y="153" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#172033">Salzburg</text>
+  <rect x="190" y="133" width="300.5" height="12" rx="6" fill="#315f8f"/>
+  <rect x="190" y="149" width="275.0" height="12" rx="6" fill="#2e7d57"/>
+  <text x="702" y="152" font-family="Inter, Arial, sans-serif" font-size="12" fill="#455064">-8.5%</text>
+  <text x="28" y="187" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#172033">Vienna</text>
+  <rect x="190" y="167" width="155.7" height="12" rx="6" fill="#315f8f"/>
+  <rect x="190" y="183" width="200.4" height="12" rx="6" fill="#2e7d57"/>
+  <text x="702" y="186" font-family="Inter, Arial, sans-serif" font-size="12" fill="#455064">+28.8%</text>
+  <text x="28" y="221" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#172033">Carinthia</text>
+  <rect x="190" y="201" width="69.8" height="12" rx="6" fill="#315f8f"/>
+  <rect x="190" y="217" width="182.3" height="12" rx="6" fill="#2e7d57"/>
+  <text x="702" y="220" font-family="Inter, Arial, sans-serif" font-size="12" fill="#455064">+161.3%</text>
+  <text x="28" y="255" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#172033">Styria</text>
+  <rect x="190" y="235" width="114.0" height="12" rx="6" fill="#315f8f"/>
+  <rect x="190" y="251" width="153.3" height="12" rx="6" fill="#2e7d57"/>
+  <text x="702" y="254" font-family="Inter, Arial, sans-serif" font-size="12" fill="#455064">+34.4%</text>
+  <text x="28" y="289" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#172033">Upper Austria</text>
+  <rect x="190" y="269" width="61.7" height="12" rx="6" fill="#315f8f"/>
+  <rect x="190" y="285" width="108.9" height="12" rx="6" fill="#2e7d57"/>
+  <text x="702" y="288" font-family="Inter, Arial, sans-serif" font-size="12" fill="#455064">+76.3%</text>
+  <text x="28" y="323" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#172033">Lower Austria</text>
+  <rect x="190" y="303" width="52.9" height="12" rx="6" fill="#315f8f"/>
+  <rect x="190" y="319" width="87.2" height="12" rx="6" fill="#2e7d57"/>
+  <text x="702" y="322" font-family="Inter, Arial, sans-serif" font-size="12" fill="#455064">+64.8%</text>
+  <text x="28" y="357" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#172033">Vorarlberg</text>
+  <rect x="190" y="337" width="95.0" height="12" rx="6" fill="#315f8f"/>
+  <rect x="190" y="353" width="86.0" height="12" rx="6" fill="#2e7d57"/>
+  <text x="702" y="356" font-family="Inter, Arial, sans-serif" font-size="12" fill="#455064">-9.5%</text>
+  <text x="28" y="391" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#172033">Burgenland</text>
+  <rect x="190" y="371" width="20.1" height="12" rx="6" fill="#315f8f"/>
+  <rect x="190" y="387" width="42.8" height="12" rx="6" fill="#2e7d57"/>
+  <text x="702" y="390" font-family="Inter, Arial, sans-serif" font-size="12" fill="#455064">+113.3%</text>
+</svg>

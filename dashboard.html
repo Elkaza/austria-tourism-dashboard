@@ -1,0 +1,482 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Austria Summer Tourism Dashboard</title>
+  <style>
+    :root {
+      --ink: #172033;
+      --muted: #637083;
+      --line: #d9e1ea;
+      --paper: #f5f7fa;
+      --winter: #315f8f;
+      --summer: #2e7d57;
+      --blue: #315f8f;
+      --gold: #c38a22;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: linear-gradient(180deg, #f8fafc 0%, #eef3f8 100%);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    .page {
+      width: min(1480px, 100%);
+      margin: 0 auto;
+      padding: 28px;
+    }
+    header {
+      display: grid;
+      grid-template-columns: 1.5fr .9fr;
+      gap: 20px;
+      align-items: stretch;
+      min-height: 190px;
+      margin-bottom: 18px;
+    }
+    .hero, .note, .panel, .kpi {
+      background: rgba(255,255,255,.94);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      box-shadow: 0 16px 38px rgba(23,32,51,.08);
+    }
+    .hero {
+      padding: 26px 30px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero:after {
+      content: "";
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      width: 42%;
+      height: 100%;
+      background:
+        linear-gradient(140deg, transparent 30%, rgba(46,125,87,.13) 31% 48%, transparent 49%),
+        linear-gradient(26deg, transparent 42%, rgba(195,138,34,.16) 43% 60%, transparent 61%);
+      pointer-events: none;
+    }
+    .eyebrow {
+      color: var(--winter);
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    h1 {
+      font-size: clamp(36px, 5vw, 68px);
+      line-height: .96;
+      margin: 0 0 16px;
+      letter-spacing: 0;
+      max-width: 760px;
+    }
+    .hero p {
+      color: var(--muted);
+      font-size: 18px;
+      line-height: 1.45;
+      margin: 0;
+      max-width: 790px;
+    }
+    .note {
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      justify-content: center;
+    }
+    .note strong { font-size: 20px; }
+    .note p { margin: 0; color: var(--muted); line-height: 1.45; }
+    .kpis {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .kpi { padding: 18px; min-height: 126px; }
+    .kpi .label { color: var(--muted); font-weight: 700; font-size: 13px; }
+    .kpi .value { font-size: 34px; font-weight: 850; margin-top: 10px; }
+    .kpi .sub { color: var(--muted); margin-top: 8px; font-size: 13px; line-height: 1.35; }
+    main {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+    .panel { padding: 0; overflow: hidden; }
+    .panel svg { width: 100%; height: auto; display: block; }
+    .insights {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 18px;
+    }
+    .insight {
+      border-left: 5px solid var(--winter);
+      padding: 16px 18px;
+      background: #fff;
+      border-radius: 8px;
+      border-top: 1px solid var(--line);
+      border-right: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+    .insight:nth-child(2) { border-left-color: var(--blue); }
+    .insight:nth-child(3) { border-left-color: var(--gold); }
+    .insight h2 { font-size: 16px; margin: 0 0 8px; }
+    .insight p { color: var(--muted); line-height: 1.45; margin: 0; }
+    .interactive {
+      margin-top: 18px;
+      padding: 22px;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      box-shadow: 0 16px 38px rgba(23,32,51,.08);
+    }
+    .interactive-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+      align-items: start;
+      margin-bottom: 18px;
+    }
+    .interactive h2 {
+      margin: 0 0 6px;
+      font-size: 24px;
+    }
+    .interactive p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+    .filters {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(220px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    label {
+      display: grid;
+      gap: 7px;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 800;
+    }
+    select {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 10px 12px;
+      background: #fff;
+      color: var(--ink);
+      font: inherit;
+    }
+    .filter-grid {
+      display: grid;
+      grid-template-columns: .9fr 1.1fr;
+      gap: 16px;
+      align-items: stretch;
+    }
+    .filter-card {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 16px;
+      min-height: 190px;
+    }
+    .filter-card h3 {
+      margin: 0 0 10px;
+      font-size: 17px;
+    }
+    .filter-number {
+      font-size: 32px;
+      line-height: 1;
+      font-weight: 850;
+      margin: 10px 0 8px;
+    }
+    .filter-sub {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.35;
+    }
+    .mini-bars {
+      display: grid;
+      gap: 14px;
+      align-content: center;
+    }
+    .mini-row {
+      display: grid;
+      grid-template-columns: 86px 1fr 72px;
+      gap: 10px;
+      align-items: center;
+      font-size: 13px;
+      font-weight: 800;
+    }
+    .mini-track {
+      height: 16px;
+      border-radius: 999px;
+      background: #e9eef5;
+      overflow: hidden;
+    }
+    .mini-fill {
+      height: 100%;
+      border-radius: 999px;
+      width: 0;
+      transition: width .2s ease;
+    }
+    .mini-fill.summer { background: var(--summer); }
+    .mini-fill.winter { background: var(--winter); }
+    footer {
+      margin-top: 14px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+    @media (max-width: 980px) {
+      .page { padding: 16px; }
+      header, main, .insights { grid-template-columns: 1fr; }
+      .kpis { grid-template-columns: 1fr 1fr; }
+      .interactive-head, .filter-grid { grid-template-columns: 1fr; display: grid; }
+    }
+    @media (max-width: 560px) {
+      .kpis { grid-template-columns: 1fr; }
+      .filters { grid-template-columns: 1fr; }
+      h1 { font-size: 38px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <section class="hero">
+        <div class="eyebrow">Austrian National Tourist Office</div>
+        <h1>Summer is Austria's overnight-stay engine.</h1>
+        <p>In the latest complete comparison, Summer 2024 generated 81.6m overnight stays, 10.5m more than Winter 2023/24. The result shows that Austria&#x27;s warm-season appeal reaches both cities and Alpine regions.</p>
+      </section>
+      <aside class="note">
+        <strong>Story position: promote summer tourism</strong>
+        <p>The dashboard uses the latest complete comparable periods because the source ends in March 2025. Winter means November-April; summer means May-October.</p>
+      </aside>
+    </header>
+
+    <section class="kpis">
+      <div class="kpi"><div class="label">Summer overnight stays</div><div class="value">81.6m</div><div class="sub">Summer 2024</div></div>
+      <div class="kpi"><div class="label">Winter overnight stays</div><div class="value">71.1m</div><div class="sub">Winter 2023/24</div></div>
+      <div class="kpi"><div class="label">Summer advantage</div><div class="value">10.5m</div><div class="sub">+14.8% more overnight stays than winter</div></div>
+      <div class="kpi"><div class="label">Lead region</div><div class="value">Tyrol</div><div class="sub">27.8% of summer overnights</div></div>
+    </section>
+
+    <main>
+      <section class="panel"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 430" role="img" aria-label="Season head-to-head">
+  <rect width="760" height="430" rx="18" fill="#ffffff"/>
+  <text x="28" y="42" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="800" fill="#172033">Season head-to-head</text>
+  <text x="28" y="70" font-family="Inter, Arial, sans-serif" font-size="13" fill="#637083">National overnight stays, latest complete comparable seasons</text>
+  <text x="28" y="124" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#172033">Summer 2024</text>
+  <rect x="190" y="105" width="500" height="18" rx="9" fill="#e9eef5"/>
+  <rect x="190" y="105" width="500.0" height="18" rx="9" fill="#2e7d57"/>
+  <text x="698.0" y="119" font-family="Inter, Arial, sans-serif" font-size="12" fill="#455064">81.6m</text>
+  <text x="28" y="160" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#172033">Winter 2023/24</text>
+  <rect x="190" y="141" width="500" height="18" rx="9" fill="#e9eef5"/>
+  <rect x="190" y="141" width="435.5" height="18" rx="9" fill="#2e7d57"/>
+  <text x="633.5" y="155" font-family="Inter, Arial, sans-serif" font-size="12" fill="#455064">71.1m</text>
+</svg></section>
+      <section class="panel"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 430" role="img" aria-label="Top origin markets in summer">
+  <rect width="760" height="430" rx="18" fill="#ffffff"/>
+  <text x="28" y="42" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="800" fill="#172033">Top origin markets in summer</text>
+  <text x="28" y="70" font-family="Inter, Arial, sans-serif" font-size="13" fill="#637083">Grouped by country/market of origin; Austrian and German regions are consolidated</text>
+  <text x="28" y="124" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#172033">Germany</text>
+  <rect x="190" y="105" width="500" height="18" rx="9" fill="#e9eef5"/>
+  <rect x="190" y="105" width="500.0" height="18" rx="9" fill="#2e7d57"/>
+  <text x="698.0" y="119" font-family="Inter, Arial, sans-serif" font-size="12" fill="#455064">31.7m</text>
+  <text x="28" y="160" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#172033">Austria</text>
+  <rect x="190" y="141" width="500" height="18" rx="9" fill="#e9eef5"/>
+  <rect x="190" y="141" width="375.6" height="18" rx="9" fill="#2e7d57"/>
+  <text x="573.6" y="155" font-family="Inter, Arial, sans-serif" font-size="12" fill="#455064">23.8m</text>
+  <text x="28" y="196" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#172033">Netherlands</text>
+  <rect x="190" y="177" width="500" height="18" rx="9" fill="#e9eef5"/>
+  <rect x="190" y="177" width="66.5" height="18" rx="9" fill="#2e7d57"/>
+  <text x="264.5" y="191" font-family="Inter, Arial, sans-serif" font-size="12" fill="#455064">4.2m</text>
+  <text x="28" y="232" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#172033">Switzerland/Liechtenstein</text>
+  <rect x="190" y="213" width="500" height="18" rx="9" fill="#e9eef5"/>
+  <rect x="190" y="213" width="39.1" height="18" rx="9" fill="#c38a22"/>
+  <text x="237.1" y="227" font-family="Inter, Arial, sans-serif" font-size="12" fill="#455064">2.5m</text>
+  <text x="28" y="268" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#172033">Czechia</text>
+  <rect x="190" y="249" width="500" height="18" rx="9" fill="#e9eef5"/>
+  <rect x="190" y="249" width="27.7" height="18" rx="9" fill="#c38a22"/>
+  <text x="225.7" y="263" font-family="Inter, Arial, sans-serif" font-size="12" fill="#455064">1.8m</text>
+  <text x="28" y="304" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#172033">Italy</text>
+  <rect x="190" y="285" width="500" height="18" rx="9" fill="#e9eef5"/>
+  <rect x="190" y="285" width="25.7" height="18" rx="9" fill="#c38a22"/>
+  <text x="223.7" y="299" font-family="Inter, Arial, sans-serif" font-size="12" fill="#455064">1.6m</text>
+  <text x="28" y="340" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#172033">USA</text>
+  <rect x="190" y="321" width="500" height="18" rx="9" fill="#e9eef5"/>
+  <rect x="190" y="321" width="23.5" height="18" rx="9" fill="#c38a22"/>
+  <text x="221.5" y="335" font-family="Inter, Arial, sans-serif" font-size="12" fill="#455064">1.5m</text>
+  <text x="28" y="376" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#172033">Belgium</text>
+  <rect x="190" y="357" width="500" height="18" rx="9" fill="#e9eef5"/>
+  <rect x="190" y="357" width="19.2" height="18" rx="9" fill="#c38a22"/>
+  <text x="217.2" y="371" font-family="Inter, Arial, sans-serif" font-size="12" fill="#455064">1.2m</text>
+  <text x="28" y="412" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#172033">United Kingdom</text>
+  <rect x="190" y="393" width="500" height="18" rx="9" fill="#e9eef5"/>
+  <rect x="190" y="393" width="18.7" height="18" rx="9" fill="#c38a22"/>
+  <text x="216.7" y="407" font-family="Inter, Arial, sans-serif" font-size="12" fill="#455064">1.2m</text>
+</svg></section>
+      <section class="panel"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 430" role="img" aria-label="Regional season profile">
+  <rect width="760" height="430" rx="18" fill="#ffffff"/>
+  <text x="28" y="42" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="800" fill="#172033">Regional season profile</text>
+  <text x="28" y="70" font-family="Inter, Arial, sans-serif" font-size="13" fill="#637083">Overnight stays by Austrian federal state, latest complete seasons; right labels show summer vs winter</text>
+  <text x="190" y="84" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="800" fill="#315f8f">Winter 2023/24</text>
+  <text x="380" y="84" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="800" fill="#2e7d57">Summer 2024</text>
+  <text x="28" y="119" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#172033">Tyrol</text>
+  <rect x="190" y="99" width="500.0" height="12" rx="6" fill="#315f8f"/>
+  <rect x="190" y="115" width="436.8" height="12" rx="6" fill="#2e7d57"/>
+  <text x="702" y="118" font-family="Inter, Arial, sans-serif" font-size="12" fill="#455064">-12.6%</text>
+  <text x="28" y="153" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#172033">Salzburg</text>
+  <rect x="190" y="133" width="300.5" height="12" rx="6" fill="#315f8f"/>
+  <rect x="190" y="149" width="275.0" height="12" rx="6" fill="#2e7d57"/>
+  <text x="702" y="152" font-family="Inter, Arial, sans-serif" font-size="12" fill="#455064">-8.5%</text>
+  <text x="28" y="187" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#172033">Vienna</text>
+  <rect x="190" y="167" width="155.7" height="12" rx="6" fill="#315f8f"/>
+  <rect x="190" y="183" width="200.4" height="12" rx="6" fill="#2e7d57"/>
+  <text x="702" y="186" font-family="Inter, Arial, sans-serif" font-size="12" fill="#455064">+28.8%</text>
+  <text x="28" y="221" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#172033">Carinthia</text>
+  <rect x="190" y="201" width="69.8" height="12" rx="6" fill="#315f8f"/>
+  <rect x="190" y="217" width="182.3" height="12" rx="6" fill="#2e7d57"/>
+  <text x="702" y="220" font-family="Inter, Arial, sans-serif" font-size="12" fill="#455064">+161.3%</text>
+  <text x="28" y="255" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#172033">Styria</text>
+  <rect x="190" y="235" width="114.0" height="12" rx="6" fill="#315f8f"/>
+  <rect x="190" y="251" width="153.3" height="12" rx="6" fill="#2e7d57"/>
+  <text x="702" y="254" font-family="Inter, Arial, sans-serif" font-size="12" fill="#455064">+34.4%</text>
+  <text x="28" y="289" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#172033">Upper Austria</text>
+  <rect x="190" y="269" width="61.7" height="12" rx="6" fill="#315f8f"/>
+  <rect x="190" y="285" width="108.9" height="12" rx="6" fill="#2e7d57"/>
+  <text x="702" y="288" font-family="Inter, Arial, sans-serif" font-size="12" fill="#455064">+76.3%</text>
+  <text x="28" y="323" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#172033">Lower Austria</text>
+  <rect x="190" y="303" width="52.9" height="12" rx="6" fill="#315f8f"/>
+  <rect x="190" y="319" width="87.2" height="12" rx="6" fill="#2e7d57"/>
+  <text x="702" y="322" font-family="Inter, Arial, sans-serif" font-size="12" fill="#455064">+64.8%</text>
+  <text x="28" y="357" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#172033">Vorarlberg</text>
+  <rect x="190" y="337" width="95.0" height="12" rx="6" fill="#315f8f"/>
+  <rect x="190" y="353" width="86.0" height="12" rx="6" fill="#2e7d57"/>
+  <text x="702" y="356" font-family="Inter, Arial, sans-serif" font-size="12" fill="#455064">-9.5%</text>
+  <text x="28" y="391" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#172033">Burgenland</text>
+  <rect x="190" y="371" width="20.1" height="12" rx="6" fill="#315f8f"/>
+  <rect x="190" y="387" width="42.8" height="12" rx="6" fill="#2e7d57"/>
+  <text x="702" y="390" font-family="Inter, Arial, sans-serif" font-size="12" fill="#455064">+113.3%</text>
+</svg></section>
+      <section class="panel"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 430" role="img" aria-label="Seasonal trend">
+  <rect width="760" height="430" rx="18" fill="#ffffff"/>
+  <text x="28" y="42" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="800" fill="#172033">Seasonal trend</text>
+  <text x="28" y="70" font-family="Inter, Arial, sans-serif" font-size="13" fill="#637083">Ten-year view of complete winter and summer seasons</text>
+  <line x1="70" y1="353" x2="690" y2="353" stroke="#d9e1ea"/>
+  <line x1="70" y1="98" x2="70" y2="353" stroke="#d9e1ea"/>
+  <polyline points="70.0,167.8 138.9,160.4 207.8,160.3 276.7,151.1 345.6,148.1 414.4,185.3 483.3,337.4 552.2,204.8 621.1,158.2 690.0,153.2" fill="none" stroke="#315f8f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="70.0,157.9 138.9,148.0 207.8,142.3 276.7,137.3 345.6,131.1 414.4,201.7 483.3,166.3 552.2,134.1 621.1,125.6 690.0,123.6" fill="none" stroke="#2e7d57" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="586" cy="71" r="6" fill="#315f8f"/><text x="600" y="76" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#172033">Winter</text>
+  <circle cx="660" cy="71" r="6" fill="#2e7d57"/><text x="674" y="76" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#172033">Summer</text>
+  <text x="54.0" y="382" font-family="Inter, Arial, sans-serif" font-size="11" fill="#637083">2015</text>
+  <text x="191.8" y="382" font-family="Inter, Arial, sans-serif" font-size="11" fill="#637083">2017</text>
+  <text x="329.6" y="382" font-family="Inter, Arial, sans-serif" font-size="11" fill="#637083">2019</text>
+  <text x="467.3" y="382" font-family="Inter, Arial, sans-serif" font-size="11" fill="#637083">2021</text>
+  <text x="605.1" y="382" font-family="Inter, Arial, sans-serif" font-size="11" fill="#637083">2023</text>
+  <text x="674.0" y="382" font-family="Inter, Arial, sans-serif" font-size="11" fill="#637083">2024</text>
+  <line x1="70" y1="353.0" x2="690" y2="353.0" stroke="#edf1f6"/>
+  <text x="18" y="357.0" font-family="Inter, Arial, sans-serif" font-size="11" fill="#637083">0.0m</text>
+  <line x1="70" y1="268.0" x2="690" y2="268.0" stroke="#edf1f6"/>
+  <text x="18" y="272.0" font-family="Inter, Arial, sans-serif" font-size="11" fill="#637083">30.2m</text>
+  <line x1="70" y1="183.0" x2="690" y2="183.0" stroke="#edf1f6"/>
+  <text x="18" y="187.0" font-family="Inter, Arial, sans-serif" font-size="11" fill="#637083">60.5m</text>
+  <line x1="70" y1="98.0" x2="690" y2="98.0" stroke="#edf1f6"/>
+  <text x="18" y="102.0" font-family="Inter, Arial, sans-serif" font-size="11" fill="#637083">90.7m</text>
+</svg></section>
+    </main>
+
+    <section class="interactive">
+      <div class="interactive-head">
+        <div>
+          <h2>Interactive market explorer</h2>
+          <p>Filter an origin market or an Austrian region to compare summer and winter overnight stays directly.</p>
+        </div>
+        <p><strong>Current story:</strong> summer leads nationally, but the filters show where individual markets and regions behave differently.</p>
+      </div>
+      <div class="filters">
+        <label for="origin-filter">Country of origin
+          <select id="origin-filter"></select>
+        </label>
+        <label for="region-filter">Austrian region
+          <select id="region-filter"></select>
+        </label>
+      </div>
+      <div class="filter-grid">
+        <article class="filter-card">
+          <h3 id="origin-title">Origin market</h3>
+          <div class="filter-number" id="origin-advantage">0.0m</div>
+          <div class="filter-sub" id="origin-copy"></div>
+        </article>
+        <article class="filter-card mini-bars">
+          <div class="mini-row"><span>Summer</span><div class="mini-track"><div class="mini-fill summer" id="origin-summer-bar"></div></div><span id="origin-summer-value"></span></div>
+          <div class="mini-row"><span>Winter</span><div class="mini-track"><div class="mini-fill winter" id="origin-winter-bar"></div></div><span id="origin-winter-value"></span></div>
+        </article>
+        <article class="filter-card">
+          <h3 id="region-title">Region</h3>
+          <div class="filter-number" id="region-advantage">0.0m</div>
+          <div class="filter-sub" id="region-copy"></div>
+        </article>
+        <article class="filter-card mini-bars">
+          <div class="mini-row"><span>Summer</span><div class="mini-track"><div class="mini-fill summer" id="region-summer-bar"></div></div><span id="region-summer-value"></span></div>
+          <div class="mini-row"><span>Winter</span><div class="mini-track"><div class="mini-fill winter" id="region-winter-bar"></div></div><span id="region-winter-value"></span></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="insights">
+      <article class="insight"><h2>International demand is summer-led</h2><p>Germany is the largest summer origin market with 31.7m overnight stays. Austria follows with 23.8m, showing that nearby markets remain central while summer adds broad appeal.</p></article>
+      <article class="insight"><h2>Regions broaden the value</h2><p>Tyrol leads summer demand with 22.7m overnight stays, while several regions outperform their winter volumes.</p></article>
+      <article class="insight"><h2>Message for promotion</h2><p>Summer should be positioned as Austria&#x27;s strongest overnight-stay season: higher national volume, wider regional distribution, and reliable demand from nearby markets.</p></article>
+    </section>
+    <footer>Source: data.europa.eu / Statistics Austria accommodation statistics. Data preparation: semicolon-separated fact and lookup CSVs combined into one analysis table.</footer>
+  </div>
+  <script id="interactive-data" type="application/json">{"origins": [{"name": "Germany", "summer": 31664962, "winter": 26194820}, {"name": "Austria", "summer": 23788471, "winter": 16240288}, {"name": "Netherlands", "summer": 4211775, "winter": 6667329}, {"name": "Switzerland/Liechtenstein", "summer": 2478258, "winter": 1922553}, {"name": "Czechia", "summer": 1753716, "winter": 2026896}, {"name": "Italy", "summer": 1624487, "winter": 1102090}, {"name": "USA", "summer": 1487671, "winter": 843132}, {"name": "Belgium", "summer": 1217292, "winter": 1693573}, {"name": "United Kingdom", "summer": 1181795, "winter": 2199283}, {"name": "Poland", "summer": 1105407, "winter": 1502587}, {"name": "France (incl.Monaco)", "summer": 976888, "winter": 716384}, {"name": "Hungary", "summer": 970697, "winter": 1194536}, {"name": "Denmark", "summer": 549526, "winter": 1035787}, {"name": "Spain", "summer": 546339, "winter": 428835}, {"name": "Other foreign countries", "summer": 524171, "winter": 396144}, {"name": "Israel", "summer": 495590, "winter": 170352}, {"name": "Romania", "summer": 437885, "winter": 604271}, {"name": "Saudi Arabia", "summer": 434384, "winter": 72551}, {"name": "China", "summer": 422178, "winter": 210974}, {"name": "Slovakia", "summer": 419313, "winter": 580953}, {"name": "Arab countries in Asia", "summer": 343061, "winter": 80615}, {"name": "United Arab Emirates", "summer": 338881, "winter": 102475}, {"name": "Sweden", "summer": 326938, "winter": 435166}, {"name": "Ukraine", "summer": 252919, "winter": 239715}, {"name": "Canada", "summer": 252351, "winter": 115347}, {"name": "South Korea", "summer": 245409, "winter": 149590}, {"name": "India and Pakistan", "summer": 238924, "winter": 93893}, {"name": "Australia", "summer": 219243, "winter": 188462}, {"name": "Other Latin American countries", "summer": 214581, "winter": 144790}, {"name": "Slovenia", "summer": 213719, "winter": 347070}], "regions": [{"name": "Tyrol", "summer": 22670358, "winter": 25949602}, {"name": "Salzburg", "summer": 14272383, "winter": 15593781}, {"name": "Vienna", "summer": 10401983, "winter": 8078366}, {"name": "Carinthia", "summer": 9459585, "winter": 3620866}, {"name": "Styria", "summer": 7954119, "winter": 5918560}, {"name": "Upper Austria", "summer": 5649855, "winter": 3203823}, {"name": "Lower Austria", "summer": 4527742, "winter": 2747697}, {"name": "Vorarlberg", "summer": 4462542, "winter": 4931189}, {"name": "Burgenland", "summer": 2221306, "winter": 1041241}]}</script>
+  <script>
+    const data = JSON.parse(document.getElementById("interactive-data").textContent);
+    const fmtM = (value) => `${(value / 1000000).toFixed(1)}m`;
+    const pct = (part, whole) => whole === 0 ? "0.0%" : `${(part / whole * 100).toFixed(1)}%`;
+
+    function fillSelect(id, rows, labelKey) {
+      const select = document.getElementById(id);
+      select.innerHTML = "";
+      rows.forEach((row, index) => {
+        const option = document.createElement("option");
+        option.value = index;
+        option.textContent = row[labelKey];
+        select.appendChild(option);
+      });
+    }
+
+    function updatePair(prefix, row, label) {
+      const max = Math.max(row.summer, row.winter, 1);
+      const advantage = row.summer - row.winter;
+      const direction = advantage >= 0 ? "summer advantage" : "winter advantage";
+      document.getElementById(`${prefix}-title`).textContent = label;
+      document.getElementById(`${prefix}-advantage`).textContent = fmtM(Math.abs(advantage));
+      document.getElementById(`${prefix}-copy`).textContent =
+        `${direction}: ${pct(Math.abs(advantage), advantage >= 0 ? row.winter : row.summer)}. Summer: ${fmtM(row.summer)}. Winter: ${fmtM(row.winter)}.`;
+      document.getElementById(`${prefix}-summer-value`).textContent = fmtM(row.summer);
+      document.getElementById(`${prefix}-winter-value`).textContent = fmtM(row.winter);
+      document.getElementById(`${prefix}-summer-bar`).style.width = `${row.summer / max * 100}%`;
+      document.getElementById(`${prefix}-winter-bar`).style.width = `${row.winter / max * 100}%`;
+    }
+
+    function updateExplorer() {
+      const origin = data.origins[Number(document.getElementById("origin-filter").value)];
+      const region = data.regions[Number(document.getElementById("region-filter").value)];
+      updatePair("origin", origin, origin.name);
+      updatePair("region", region, region.name);
+    }
+
+    fillSelect("origin-filter", data.origins, "name");
+    fillSelect("region-filter", data.regions, "name");
+    document.getElementById("origin-filter").addEventListener("change", updateExplorer);
+    document.getElementById("region-filter").addEventListener("change", updateExplorer);
+    updateExplorer();
+  </script>
+</body>
+</html>

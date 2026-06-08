@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 430" role="img" aria-label="Seasonal trend">
+  <rect width="760" height="430" rx="18" fill="#ffffff"/>
+  <text x="28" y="42" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="800" fill="#172033">Seasonal trend</text>
+  <text x="28" y="70" font-family="Inter, Arial, sans-serif" font-size="13" fill="#637083">Ten-year view of complete winter and summer seasons</text>
+  <line x1="70" y1="353" x2="690" y2="353" stroke="#d9e1ea"/>
+  <line x1="70" y1="98" x2="70" y2="353" stroke="#d9e1ea"/>
+  <polyline points="70.0,167.8 138.9,160.4 207.8,160.3 276.7,151.1 345.6,148.1 414.4,185.3 483.3,337.4 552.2,204.8 621.1,158.2 690.0,153.2" fill="none" stroke="#315f8f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="70.0,157.9 138.9,148.0 207.8,142.3 276.7,137.3 345.6,131.1 414.4,201.7 483.3,166.3 552.2,134.1 621.1,125.6 690.0,123.6" fill="none" stroke="#2e7d57" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="586" cy="71" r="6" fill="#315f8f"/><text x="600" y="76" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#172033">Winter</text>
+  <circle cx="660" cy="71" r="6" fill="#2e7d57"/><text x="674" y="76" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#172033">Summer</text>
+  <text x="54.0" y="382" font-family="Inter, Arial, sans-serif" font-size="11" fill="#637083">2015</text>
+  <text x="191.8" y="382" font-family="Inter, Arial, sans-serif" font-size="11" fill="#637083">2017</text>
+  <text x="329.6" y="382" font-family="Inter, Arial, sans-serif" font-size="11" fill="#637083">2019</text>
+  <text x="467.3" y="382" font-family="Inter, Arial, sans-serif" font-size="11" fill="#637083">2021</text>
+  <text x="605.1" y="382" font-family="Inter, Arial, sans-serif" font-size="11" fill="#637083">2023</text>
+  <text x="674.0" y="382" font-family="Inter, Arial, sans-serif" font-size="11" fill="#637083">2024</text>
+  <line x1="70" y1="353.0" x2="690" y2="353.0" stroke="#edf1f6"/>
+  <text x="18" y="357.0" font-family="Inter, Arial, sans-serif" font-size="11" fill="#637083">0.0m</text>
+  <line x1="70" y1="268.0" x2="690" y2="268.0" stroke="#edf1f6"/>
+  <text x="18" y="272.0" font-family="Inter, Arial, sans-serif" font-size="11" fill="#637083">30.2m</text>
+  <line x1="70" y1="183.0" x2="690" y2="183.0" stroke="#edf1f6"/>
+  <text x="18" y="187.0" font-family="Inter, Arial, sans-serif" font-size="11" fill="#637083">60.5m</text>
+  <line x1="70" y1="98.0" x2="690" y2="98.0" stroke="#edf1f6"/>
+  <text x="18" y="102.0" font-family="Inter, Arial, sans-serif" font-size="11" fill="#637083">90.7m</text>
+</svg>

@@ -1,0 +1,216 @@
+{
+  "winter_label": "Winter 2023/24",
+  "summer_label": "Summer 2024",
+  "winter_total_m": "71.1m",
+  "summer_total_m": "81.6m",
+  "advantage_m": "10.5m",
+  "advantage_pct": "+14.8%",
+  "lead_region": "Tyrol",
+  "lead_region_share": "27.8%",
+  "hero_message": "In the latest complete comparison, Summer 2024 generated 81.6m overnight stays, 10.5m more than Winter 2023/24. The result shows that Austria's warm-season appeal reaches both cities and Alpine regions.",
+  "method_note": "The dashboard uses the latest complete comparable periods because the source ends in March 2025. Winter means November-April; summer means May-October.",
+  "insight_origin": "Germany is the largest summer origin market with 31.7m overnight stays. Austria follows with 23.8m, showing that nearby markets remain central while summer adds broad appeal.",
+  "insight_region": "Tyrol leads summer demand with 22.7m overnight stays, while several regions outperform their winter volumes.",
+  "insight_message": "Summer should be positioned as Austria's strongest overnight-stay season: higher national volume, wider regional distribution, and reliable demand from nearby markets.",
+  "interactive": {
+    "origins": [
+      {
+        "name": "Germany",
+        "summer": 31664962,
+        "winter": 26194820
+      },
+      {
+        "name": "Austria",
+        "summer": 23788471,
+        "winter": 16240288
+      },
+      {
+        "name": "Netherlands",
+        "summer": 4211775,
+        "winter": 6667329
+      },
+      {
+        "name": "Switzerland/Liechtenstein",
+        "summer": 2478258,
+        "winter": 1922553
+      },
+      {
+        "name": "Czechia",
+        "summer": 1753716,
+        "winter": 2026896
+      },
+      {
+        "name": "Italy",
+        "summer": 1624487,
+        "winter": 1102090
+      },
+      {
+        "name": "USA",
+        "summer": 1487671,
+        "winter": 843132
+      },
+      {
+        "name": "Belgium",
+        "summer": 1217292,
+        "winter": 1693573
+      },
+      {
+        "name": "United Kingdom",
+        "summer": 1181795,
+        "winter": 2199283
+      },
+      {
+        "name": "Poland",
+        "summer": 1105407,
+        "winter": 1502587
+      },
+      {
+        "name": "France (incl.Monaco)",
+        "summer": 976888,
+        "winter": 716384
+      },
+      {
+        "name": "Hungary",
+        "summer": 970697,
+        "winter": 1194536
+      },
+      {
+        "name": "Denmark",
+        "summer": 549526,
+        "winter": 1035787
+      },
+      {
+        "name": "Spain",
+        "summer": 546339,
+        "winter": 428835
+      },
+      {
+        "name": "Other foreign countries",
+        "summer": 524171,
+        "winter": 396144
+      },
+      {
+        "name": "Israel",
+        "summer": 495590,
+        "winter": 170352
+      },
+      {
+        "name": "Romania",
+        "summer": 437885,
+        "winter": 604271
+      },
+      {
+        "name": "Saudi Arabia",
+        "summer": 434384,
+        "winter": 72551
+      },
+      {
+        "name": "China",
+        "summer": 422178,
+        "winter": 210974
+      },
+      {
+        "name": "Slovakia",
+        "summer": 419313,
+        "winter": 580953
+      },
+      {
+        "name": "Arab countries in Asia",
+        "summer": 343061,
+        "winter": 80615
+      },
+      {
+        "name": "United Arab Emirates",
+        "summer": 338881,
+        "winter": 102475
+      },
+      {
+        "name": "Sweden",
+        "summer": 326938,
+        "winter": 435166
+      },
+      {
+        "name": "Ukraine",
+        "summer": 252919,
+        "winter": 239715
+      },
+      {
+        "name": "Canada",
+        "summer": 252351,
+        "winter": 115347
+      },
+      {
+        "name": "South Korea",
+        "summer": 245409,
+        "winter": 149590
+      },
+      {
+        "name": "India and Pakistan",
+        "summer": 238924,
+        "winter": 93893
+      },
+      {
+        "name": "Australia",
+        "summer": 219243,
+        "winter": 188462
+      },
+      {
+        "name": "Other Latin American countries",
+        "summer": 214581,
+        "winter": 144790
+      },
+      {
+        "name": "Slovenia",
+        "summer": 213719,
+        "winter": 347070
+      }
+    ],
+    "regions": [
+      {
+        "name": "Tyrol",
+        "summer": 22670358,
+        "winter": 25949602
+      },
+      {
+        "name": "Salzburg",
+        "summer": 14272383,
+        "winter": 15593781
+      },
+      {
+        "name": "Vienna",
+        "summer": 10401983,
+        "winter": 8078366
+      },
+      {
+        "name": "Carinthia",
+        "summer": 9459585,
+        "winter": 3620866
+      },
+      {
+        "name": "Styria",
+        "summer": 7954119,
+        "winter": 5918560
+      },
+      {
+        "name": "Upper Austria",
+        "summer": 5649855,
+        "winter": 3203823
+      },
+      {
+        "name": "Lower Austria",
+        "summer": 4527742,
+        "winter": 2747697
+      },
+      {
+        "name": "Vorarlberg",
+        "summer": 4462542,
+        "winter": 4931189
+      },
+      {
+        "name": "Burgenland",
+        "summer": 2221306,
+        "winter": 1041241
+      }
+    ]
+  }
+}

@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Austria Tourism Analysis Report</title>
+  <style>
+    body {
+      margin: 0;
+      color: #172033;
+      background: #f5f7fa;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.5;
+    }
+    .report {
+      width: min(980px, calc(100% - 32px));
+      margin: 24px auto;
+      background: #fff;
+      border: 1px solid #d9e1ea;
+      border-radius: 8px;
+      padding: 34px;
+    }
+    h1 { margin: 0 0 8px; font-size: 34px; line-height: 1.08; }
+    h2 { margin-top: 30px; font-size: 20px; }
+    p { color: #455064; }
+    .summary {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin: 22px 0;
+    }
+    .metric {
+      border: 1px solid #d9e1ea;
+      border-radius: 8px;
+      padding: 14px;
+      min-height: 98px;
+    }
+    .label { color: #637083; font-weight: 700; font-size: 12px; }
+    .value { font-size: 27px; font-weight: 850; margin-top: 8px; }
+    ul { padding-left: 21px; }
+    li { margin: 7px 0; color: #455064; }
+    figure { margin: 18px 0 26px; border: 1px solid #d9e1ea; border-radius: 8px; overflow: hidden; }
+    figure img { display: block; width: 100%; height: auto; background: #fff; }
+    figcaption { padding: 9px 12px; color: #637083; font-size: 13px; border-top: 1px solid #d9e1ea; }
+    @media print {
+      body { background: #fff; }
+      .report { width: 100%; margin: 0; border: 0; padding: 18px; }
+      figure { break-inside: avoid; }
+    }
+    @media (max-width: 760px) { .summary { grid-template-columns: 1fr 1fr; } }
+  </style>
+</head>
+<body>
+  <article class="report">
+    <h1>Austria tourism dashboard analysis</h1>
+    <p>Position: promote summer tourism for the Austrian National Tourist Office.</p>
+
+    <section class="summary">
+      <div class="metric"><div class="label">Summer overnight stays</div><div class="value">81.6m</div></div>
+      <div class="metric"><div class="label">Winter overnight stays</div><div class="value">71.1m</div></div>
+      <div class="metric"><div class="label">Summer advantage</div><div class="value">10.5m</div></div>
+      <div class="metric"><div class="label">Lead region</div><div class="value">Tyrol</div></div>
+    </section>
+
+    <h2>Data preparation</h2>
+    <p>The semicolon-separated source files were combined into one analysis table. The main fact table was joined to the month, country-of-origin, and Austrian federal-state lookup tables. Austrian and German origin subregions were consolidated to country-level origin markets to make the dashboard easier to read.</p>
+    <p>Winter is defined as November to April; summer is defined as May to October. Because the source ends in March 2025, the latest complete comparable seasons are Winter 2023/24 and Summer 2024.</p>
+
+    <h2>Main result</h2>
+    <p>Summer tourism is stronger in the latest complete comparison. Summer 2024 reached 81.6m overnight stays, compared with 71.1m in Winter 2023/24. This is a summer advantage of 10.5m, or +14.8% versus winter.</p>
+
+    <h2>Highlights</h2>
+    <ul>
+      <li>Germany is the most important summer origin market, followed by Austria and the Netherlands.</li>
+      <li>Tyrol is the most important Austrian region in absolute summer volume, with 27.8% of national summer overnight stays.</li>
+      <li>Summer performs especially well as a broad national product: Alpine regions stay important while Vienna, Carinthia, Styria, Upper Austria, Lower Austria, and Burgenland all show a summer-over-winter advantage.</li>
+    </ul>
+
+    <h2>Dashboard visuals</h2>
+    <figure><img src="screenshots/season-compare.png" alt="Season head-to-head chart"><figcaption>Visual 1: bar chart comparing total summer and winter overnight stays.</figcaption></figure>
+    <figure><img src="screenshots/origins.png" alt="Top summer origin markets chart"><figcaption>Visual 2: horizontal bar chart highlighting countries of origin.</figcaption></figure>
+    <figure><img src="screenshots/regions.png" alt="Regional season profile chart"><figcaption>Visual 3: paired bar chart highlighting the most important Austrian federal states.</figcaption></figure>
+    <figure><img src="screenshots/trend.png" alt="Seasonal trend line chart"><figcaption>Visual 4: line chart showing the seasonal trend over ten complete seasons.</figcaption></figure>
+  </article>
+</body>
+</html>

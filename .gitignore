@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+*.zip
+combined_overnights_austria.csv
+*.tmp

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 430" role="img" aria-label="Season head-to-head">
+  <rect width="760" height="430" rx="18" fill="#ffffff"/>
+  <text x="28" y="42" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="800" fill="#172033">Season head-to-head</text>
+  <text x="28" y="70" font-family="Inter, Arial, sans-serif" font-size="13" fill="#637083">National overnight stays, latest complete comparable seasons</text>
+  <text x="28" y="124" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#172033">Summer 2024</text>
+  <rect x="190" y="105" width="500" height="18" rx="9" fill="#e9eef5"/>
+  <rect x="190" y="105" width="500.0" height="18" rx="9" fill="#2e7d57"/>
+  <text x="698.0" y="119" font-family="Inter, Arial, sans-serif" font-size="12" fill="#455064">81.6m</text>
+  <text x="28" y="160" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#172033">Winter 2023/24</text>
+  <rect x="190" y="141" width="500" height="18" rx="9" fill="#e9eef5"/>
+  <rect x="190" y="141" width="435.5" height="18" rx="9" fill="#2e7d57"/>
+  <text x="633.5" y="155" font-family="Inter, Arial, sans-serif" font-size="12" fill="#455064">71.1m</text>
+</svg>
